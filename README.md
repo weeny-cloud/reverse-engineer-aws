@@ -26,7 +26,9 @@ One end-to-end example ties the four together. Scheduler starts a workflow, Step
 
 ## Roadmap
 
-**Amazon S3 is next.** It adds durable object storage to the existing workflow stack. The first end-to-end example will upload an object with the AWS SDK, route the creation event through Weeny EventBridge, and process it from Weeny Queue. [Amazon S3 API](https://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html) · [S3 event notifications](https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html)
+**Amazon DynamoDB is the next candidate.** First verify that signed AWS SDK requests can read and write typed items, query a partition in sort-key order, and make an atomic conditional write that survives restart. Start with a single Linux node. That test will determine the scope of the first release. [DynamoDB API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/Welcome.html) · [DynamoDB Local usage notes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.UsageNotes.html)
+
+Applications can use S3-compatible object storage from an existing provider. A native S3 implementation is in the unscheduled backlog.
 
 Updated 30 November 2026. **Done** means Weeny has shipped a public release for the scope documented in its repo. **In progress** means implementation has started and links to the repo or PR. **To do** means no implementation has started. Dates show the first public release for shipped services or the kickoff date for work in progress. A dash means the roadmap has no date for that service.
 
@@ -47,51 +49,50 @@ The waves show which services we plan to build first. The first milestone descri
 
 | Order | AWS service | Status | Date | First milestone |
 | ---: | --- | --- | --- | --- |
-| 1 | [**Amazon S3**](https://docs.aws.amazon.com/general/latest/gr/s3.html) | To do | — | Buckets, object reads and writes, paginated listings, presigned URLs, and multipart uploads, verified with signed AWS SDK requests. |
-| 2 | [Amazon DynamoDB](https://docs.aws.amazon.com/general/latest/gr/ddb.html) | To do | — | Tables and keys, item reads and writes, Query, conditional writes, and batch requests. |
-| 3 | [AWS Lambda](https://docs.aws.amazon.com/general/latest/gr/lambda-service.html) | To do | — | Deploy, configure, and invoke a function. Add Queue event sources and Step Functions invocation. |
-| 4 | [Amazon SNS](https://docs.aws.amazon.com/general/latest/gr/sns.html) | To do | — | Topics, subscriptions, publish, and message fan-out to Queue. |
-| 5 | [Amazon API Gateway](https://docs.aws.amazon.com/general/latest/gr/apigateway.html) | To do | — | HTTP API routes and stages with HTTP and Lambda backends. |
-| 6 | [Amazon CloudWatch Logs](https://docs.aws.amazon.com/general/latest/gr/cwl_region.html) | To do | — | Log groups, streams, ingestion, and filtered reads for functions and workflows. |
+| 1 | [**Amazon DynamoDB**](https://docs.aws.amazon.com/general/latest/gr/ddb.html) | To do | — | Table creation and inspection, typed items, GetItem, PutItem, UpdateItem, DeleteItem, paginated Query, and atomic conditional writes. |
+| 2 | [AWS Lambda](https://docs.aws.amazon.com/general/latest/gr/lambda-service.html) | To do | — | Deploy, configure, and invoke a function. Add Queue event sources and Step Functions invocation. |
+| 3 | [Amazon SNS](https://docs.aws.amazon.com/general/latest/gr/sns.html) | To do | — | Topics, subscriptions, publish, and message fan-out to Queue. |
+| 4 | [Amazon API Gateway](https://docs.aws.amazon.com/general/latest/gr/apigateway.html) | To do | — | HTTP API routes and stages with HTTP and Lambda backends. |
+| 5 | [Amazon CloudWatch Logs](https://docs.aws.amazon.com/general/latest/gr/cwl_region.html) | To do | — | Log groups, streams, ingestion, and filtered reads for functions and workflows. |
 
 #### Application platform
 
 | Order | AWS service | Status | Date | First milestone |
 | ---: | --- | --- | --- | --- |
-| 7 | [Amazon EventBridge Pipes](https://docs.aws.amazon.com/general/latest/gr/ev_pipes.html) | To do | — | Filter and batch messages from Queue, then forward them to a configured target. |
-| 8 | [Amazon DynamoDB Streams](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html) | To do | — | Ordered change records, shard iteration, and an event source for Lambda. |
-| 9 | [Amazon Kinesis Data Streams](https://docs.aws.amazon.com/general/latest/gr/ak.html) | To do | — | Put and read records with shard iterators and durable retention. |
-| 10 | [AWS STS](https://docs.aws.amazon.com/general/latest/gr/sts.html) | To do | — | Caller identity and temporary role credentials. |
-| 11 | [AWS IAM](https://docs.aws.amazon.com/general/latest/gr/iam-service.html) | To do | — | Roles, trust relationships, and policy evaluation for the supported services. |
-| 12 | [AWS KMS](https://docs.aws.amazon.com/general/latest/gr/kms.html) | To do | — | Key management, encrypt and decrypt, and data-key generation. |
-| 13 | [AWS Secrets Manager](https://docs.aws.amazon.com/general/latest/gr/asm.html) | To do | — | Create and read secrets with version stages. |
-| 14 | [AWS Systems Manager Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html) | To do | — | Read and write versioned parameters and list them by path. |
-| 15 | [Amazon RDS](https://docs.aws.amazon.com/general/latest/gr/rds-service.html) | To do | — | Create, describe, and back up a PostgreSQL instance. |
-| 16 | [Amazon ElastiCache](https://docs.aws.amazon.com/general/latest/gr/elasticache-service.html) | To do | — | Provision and inspect a Valkey or Redis-compatible endpoint. |
-| 17 | [Amazon SES](https://docs.aws.amazon.com/general/latest/gr/ses.html) | To do | — | Send email and observe delivery status through a configured transport. |
+| 6 | [Amazon EventBridge Pipes](https://docs.aws.amazon.com/general/latest/gr/ev_pipes.html) | To do | — | Filter and batch messages from Queue, then forward them to a configured target. |
+| 7 | [Amazon DynamoDB Streams](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html) | To do | — | Ordered change records, shard iteration, and an event source for Lambda. |
+| 8 | [Amazon Kinesis Data Streams](https://docs.aws.amazon.com/general/latest/gr/ak.html) | To do | — | Put and read records with shard iterators and durable retention. |
+| 9 | [AWS STS](https://docs.aws.amazon.com/general/latest/gr/sts.html) | To do | — | Caller identity and temporary role credentials. |
+| 10 | [AWS IAM](https://docs.aws.amazon.com/general/latest/gr/iam-service.html) | To do | — | Roles, trust relationships, and policy evaluation for the supported services. |
+| 11 | [AWS KMS](https://docs.aws.amazon.com/general/latest/gr/kms.html) | To do | — | Key management, encrypt and decrypt, and data-key generation. |
+| 12 | [AWS Secrets Manager](https://docs.aws.amazon.com/general/latest/gr/asm.html) | To do | — | Create and read secrets with version stages. |
+| 13 | [AWS Systems Manager Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html) | To do | — | Read and write versioned parameters and list them by path. |
+| 14 | [Amazon RDS](https://docs.aws.amazon.com/general/latest/gr/rds-service.html) | To do | — | Create, describe, and back up a PostgreSQL instance. |
+| 15 | [Amazon ElastiCache](https://docs.aws.amazon.com/general/latest/gr/elasticache-service.html) | To do | — | Provision and inspect a Valkey or Redis-compatible endpoint. |
+| 16 | [Amazon SES](https://docs.aws.amazon.com/general/latest/gr/ses.html) | To do | — | Send email and observe delivery status through a configured transport. |
 
 #### Infrastructure and operations
 
 | Order | AWS service | Status | Date | First milestone |
 | ---: | --- | --- | --- | --- |
-| 18 | [Amazon VPC](https://docs.aws.amazon.com/general/latest/gr/vpc-service.html) | To do | — | Networks, subnets, routes, and security groups. |
-| 19 | [Amazon EC2](https://docs.aws.amazon.com/general/latest/gr/ec2-service.html) | To do | — | Launch, inspect, stop, and terminate Linux instances. |
-| 20 | [Amazon EBS](https://docs.aws.amazon.com/general/latest/gr/ebs-service.html) | To do | — | Create and attach volumes, then snapshot and restore them. |
-| 21 | [Amazon Route 53](https://docs.aws.amazon.com/general/latest/gr/r53.html) | To do | — | Hosted zones and DNS records, with change status. |
-| 22 | [Elastic Load Balancing](https://docs.aws.amazon.com/general/latest/gr/elb.html) | To do | — | Listeners, target groups, health checks, and traffic routing. |
-| 23 | [Amazon ECR](https://docs.aws.amazon.com/general/latest/gr/ecr.html) | To do | — | Registry authentication, image push, and image pull. |
-| 24 | [Amazon ECS](https://docs.aws.amazon.com/general/latest/gr/ecs-service.html) | To do | — | Task definitions, task runs, and services using the registry and network APIs. |
-| 25 | [AWS Fargate](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html) | To do | — | Run ECS tasks without provisioning a host through EC2. |
-| 26 | [Amazon EKS](https://docs.aws.amazon.com/general/latest/gr/eks.html) | To do | — | Provision and inspect Kubernetes clusters and node groups. |
-| 27 | [Amazon CloudWatch](https://docs.aws.amazon.com/general/latest/gr/cw_region.html) | To do | — | Publish metrics and evaluate alarms. |
-| 28 | [AWS CloudFormation](https://docs.aws.amazon.com/general/latest/gr/cfn.html) | To do | — | Create, update, and delete stacks across the supported services. |
+| 17 | [Amazon VPC](https://docs.aws.amazon.com/general/latest/gr/vpc-service.html) | To do | — | Networks, subnets, routes, and security groups. |
+| 18 | [Amazon EC2](https://docs.aws.amazon.com/general/latest/gr/ec2-service.html) | To do | — | Launch, inspect, stop, and terminate Linux instances. |
+| 19 | [Amazon EBS](https://docs.aws.amazon.com/general/latest/gr/ebs-service.html) | To do | — | Create and attach volumes, then snapshot and restore them. |
+| 20 | [Amazon Route 53](https://docs.aws.amazon.com/general/latest/gr/r53.html) | To do | — | Hosted zones and DNS records, with change status. |
+| 21 | [Elastic Load Balancing](https://docs.aws.amazon.com/general/latest/gr/elb.html) | To do | — | Listeners, target groups, health checks, and traffic routing. |
+| 22 | [Amazon ECR](https://docs.aws.amazon.com/general/latest/gr/ecr.html) | To do | — | Registry authentication, image push, and image pull. |
+| 23 | [Amazon ECS](https://docs.aws.amazon.com/general/latest/gr/ecs-service.html) | To do | — | Task definitions, task runs, and services using the registry and network APIs. |
+| 24 | [AWS Fargate](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html) | To do | — | Run ECS tasks without provisioning a host through EC2. |
+| 25 | [Amazon EKS](https://docs.aws.amazon.com/general/latest/gr/eks.html) | To do | — | Provision and inspect Kubernetes clusters and node groups. |
+| 26 | [Amazon CloudWatch](https://docs.aws.amazon.com/general/latest/gr/cw_region.html) | To do | — | Publish metrics and evaluate alarms. |
+| 27 | [AWS CloudFormation](https://docs.aws.amazon.com/general/latest/gr/cfn.html) | To do | — | Create, update, and delete stacks across the supported services. |
 
 ### Full AWS catalog backlog
 
 The roadmap tracks **278 services and API surfaces** in total, including every entry in the AWS General Reference service index and selected separately documented surfaces. The entries below are all **To do** and await sequencing. Some are legacy or managed products. Their first milestone will depend on which behavior is portable to a self-hosted environment. [AWS service endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/aws-service-information.html) · [AWS product catalog](https://aws.amazon.com/products/)
 
 <details>
-<summary>Show 246 unscheduled AWS services and API surfaces</summary>
+<summary>Show 247 unscheduled AWS services and API surfaces</summary>
 
 | AWS service | Status | Date |
 | --- | --- | --- |
@@ -143,6 +144,7 @@ The roadmap tracks **278 services and API surfaces** in total, including every e
 | [Amazon Q Developer](https://docs.aws.amazon.com/general/latest/gr/amazonqdev.html) | To do | — |
 | [Amazon Redshift](https://docs.aws.amazon.com/general/latest/gr/redshift-service.html) | To do | — |
 | [Amazon Rekognition](https://docs.aws.amazon.com/general/latest/gr/rekognition.html) | To do | — |
+| [Amazon S3](https://docs.aws.amazon.com/general/latest/gr/s3.html) | To do | — |
 | [Amazon S3 Control](https://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html#Welcome_AWS_S3_Control) | To do | — |
 | [Amazon S3 Files](https://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html#Welcome_Amazon_S3_Files) | To do | — |
 | [Amazon S3 on Outposts](https://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html#Welcome_Amazon_S3_on_Outposts) | To do | — |
