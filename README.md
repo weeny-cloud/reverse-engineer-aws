@@ -13,7 +13,7 @@ This is part of the Weeny project. We build services that a person or a coding a
 | Queue | Amazon SQS | Durable job delivery, worker leases, retries, and dead-letter queues | [weeny-cloud/queue](https://github.com/weeny-cloud/queue) |
 | Scheduler | Amazon EventBridge Scheduler | One-off and recurring schedules that dispatch work to configured targets | [weeny-cloud/scheduler](https://github.com/weeny-cloud/scheduler) |
 | EventBridge | Amazon EventBridge Rules | Event ingestion, filtering, routing, and replay | [weeny-cloud/eventbridge](https://github.com/weeny-cloud/eventbridge) |
-| Step Functions | AWS Step Functions and Amazon States Language | Durable Standard workflows with waits, workers, and Queue and EventBridge integrations | [weeny-cloud/step-functions](https://github.com/weeny-cloud/step-functions) (private) |
+| Step Functions | AWS Step Functions and Amazon States Language | Durable Standard workflows with waits, workers, and Queue and EventBridge integrations | [weeny-cloud/step-functions](https://github.com/weeny-cloud/step-functions) · [Releases](https://github.com/weeny-cloud/step-functions/releases) · [Compatibility results](https://github.com/weeny-cloud/step-functions/blob/main/docs/compatibility-results.md) |
 
 One end-to-end example ties the four together. Scheduler starts a workflow, Step Functions waits and queues a receipt job, and EventBridge delivers the outcome. The receipt and outcome can be correlated by message ID.
 
@@ -28,8 +28,8 @@ One end-to-end example ties the four together. Scheduler starts a workflow, Step
 
 | Stage | Focus |
 | --- | --- |
-| **Now** | Maintain the public Queue, Scheduler, and EventBridge repos. Expand SDK and fixture coverage across all three. Keep the scheduled-receipt workflow working end to end. |
-| **Next** | Tighten Step Functions retry, redrive, and state-machine lifecycle behavior. Prepare its public release with a runnable example and a clear compatibility guide. |
+| **Now** | Maintain Queue, Scheduler, EventBridge, and Step Functions as public services. Keep the scheduled-receipt workflow working end to end. Expand signed SDK and fixture coverage across Queue, Scheduler, and EventBridge. |
+| **Next** | Match AWS retry timing and retrier counters more closely. Fix redrive after workflow timeouts and execution listings after deleting and recreating a state machine. |
 | **Then** | Publish a compatibility matrix across the services. Prioritize additional AWS operations and integrations when real workflows need them, and extend failure testing to multi-host deployments. |
 
 Start with the individual service README for setup, API coverage, and test instructions.
